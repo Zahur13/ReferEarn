@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - ReferEarn</title>
+    <link rel="stylesheet" href="./css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body class="dashboard-page">
+    <!-- Top Navbar -->
+    <nav class="dashboard-navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-wallet"></i> ReferEarn
+            </div>
+            <div class="user-menu">
+                <span id="userName">User</span>
+                <button class="btn btn-sm" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <ul class="sidebar-menu">
+                <li class="active" onclick="showSection('overview')">
+                    <i class="fas fa-home"></i> Overview
+                </li>
+                <li onclick="showSection('wallet')">
+                    <i class="fas fa-wallet"></i> Wallet
+                </li>
+                <li onclick="showSection('referrals')">
+                    <i class="fas fa-users"></i> My Referrals
+                </li>
+                <li onclick="showSection('transactions')">
+                    <i class="fas fa-history"></i> Transactions
+                </li>
+                <li onclick="showSection('profile')">
+                    <i class="fas fa-user"></i> Profile
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Overview Section -->
+            <section id="overview" class="content-section active">
+                <h1>Dashboard Overview</h1>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <div class="stat-details">
+                            <h3>₹<span id="walletBalance">0</span></h3>
+                            <p>Wallet Balance</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-details">
+                            <h3 id="totalReferrals">0</h3>
+                            <p>Total Referrals</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-coins"></i>
+                        </div>
+                        <div class="stat-details">
+                            <h3>₹<span id="totalEarnings">0</span></h3>
+                            <p>Total Earnings</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="stat-details">
+                            <h3 id="pendingReferrals">0</h3>
+                            <p>Pending Referrals</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Referral Section -->
+                <div class="referral-box">
+                    <h2>Your Referral Code</h2>
+                    <div class="referral-code-display">
+                        <div class="code" id="referralCode">LOADING...</div>
+                        <button class="btn btn-primary" onclick="copyReferralCode()">
+                            <i class="fas fa-copy"></i> Copy Code
+                        </button>
+                    </div>
+                    <div class="referral-link">
+                        <input type="text" id="referralLink" readonly>
+                        <button class="btn btn-secondary" onclick="copyReferralLink()">
+                            <i class="fas fa-link"></i> Copy Link
+                        </button>
+                    </div>
+                    <div class="share-buttons">
+                        <button class="btn-share whatsapp" onclick="shareWhatsApp()">
+                            <i class="fab fa-whatsapp"></i> WhatsApp
+                        </button>
+                        <button class="btn-share facebook" onclick="shareFacebook()">
+                            <i class="fab fa-facebook"></i> Facebook
+                        </button>
+                        <button class="btn-share twitter" onclick="shareTwitter()">
+                            <i class="fab fa-twitter"></i> Twitter
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Recent Transactions -->
+                <div class="recent-transactions">
+                    <h2>Recent Transactions</h2>
+                    <div id="recentTransactionsList"></div>
+                </div>
+            </section>
+
+            <!-- Wallet Section -->
+            <section id="wallet" class="content-section">
+                <h1>My Wallet</h1>
+
+                <div class="wallet-card">
+                    <div class="wallet-balance-big">
+                        <p>Available Balance</p>
+                        <h1>₹<span id="walletBalanceBig">0</span></h1>
+                    </div>
+                    <div class="wallet-actions">
+                        <button class="btn btn-primary" onclick="showAddMoneyModal()">
+                            <i class="fas fa-plus"></i> Add Money
+                        </button>
+                        <button class="btn btn-secondary" onclick="showWithdrawModal()">
+                            <i class="fas fa-money-bill-wave"></i> Withdraw
+                        </button>
+                    </div>
+                </div>
+
+                <div class="transaction-summary">
+                    <div class="summary-item">
+                        <i class="fas fa-arrow-down text-success"></i>
+                        <div>
+                            <h3>₹<span id="totalCredits">0</span></h3>
+                            <p>Total Credits</p>
+                        </div>
+                    </div>
+                    <div class="summary-item">
+                        <i class="fas fa-arrow-up text-danger"></i>
+                        <div>
+                            <h3>₹<span id="totalDebits">0</span></h3>
+                            <p>Total Debits</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Referrals Section -->
+            <section id="referrals" class="content-section">
+                <h1>My Referrals</h1>
+                <div class="referrals-list" id="referralsList">
+                    <!-- Dynamic content -->
+                </div>
+            </section>
+
+            <!-- Transactions Section -->
+            <section id="transactions" class="content-section">
+                <h1>Transaction History</h1>
+                <div class="filter-tabs">
+                    <button class="filter-tab active" onclick="filterTransactions('all')">All</button>
+                    <button class="filter-tab" onclick="filterTransactions('credit')">Credits</button>
+                    <button class="filter-tab" onclick="filterTransactions('debit')">Debits</button>
+                </div>
+                <div class="transactions-list" id="transactionsList">
+                    <!-- Dynamic content -->
+                </div>
+            </section>
+
+            <!-- Profile Section -->
+            <section id="profile" class="content-section">
+                <h1>My Profile</h1>
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <div class="profile-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div>
+                            <h2 id="profileName">User Name</h2>
+                            <p id="profileEmail">user@email.com</p>
+                        </div>
+                    </div>
+                    <div class="profile-details">
+                        <div class="detail-row">
+                            <span class="label">Phone:</span>
+                            <span id="profilePhone">-</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="label">Member Since:</span>
+                            <span id="profileJoined">-</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="label">Referral Code:</span>
+                            <span id="profileReferralCode">-</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="label">Referred By:</span>
+                            <span id="profileReferredBy">Direct Join</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Add Money Modal -->
+    <div id="addMoneyModal" class="modal">
+        <div class="modal-content modal-small">
+            <span class="close" onclick="closeAddMoneyModal()">&times;</span>
+            <h2>Add Money to Wallet</h2>
+            <form onsubmit="addMoney(event)">
+                <div class="form-group">
+                    <label>Enter Amount</label>
+                    <input type="number" id="addMoneyAmount" min="1" required placeholder="Enter amount">
+                </div>
+                <div class="quick-amounts">
+                    <button type="button" class="btn-quick" onclick="setAmount(100)">₹100</button>
+                    <button type="button" class="btn-quick" onclick="setAmount(500)">₹500</button>
+                    <button type="button" class="btn-quick" onclick="setAmount(1000)">₹1000</button>
+                    <button type="button" class="btn-quick" onclick="setAmount(5000)">₹5000</button>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Proceed to Pay</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Withdraw Modal -->
+    <div id="withdrawModal" class="modal">
+        <div class="modal-content modal-small">
+            <span class="close" onclick="closeWithdrawModal()">&times;</span>
+            <h2>Withdraw Money</h2>
+            <form onsubmit="withdrawMoney(event)">
+                <div class="form-group">
+                    <label>Available Balance: ₹<span id="availableBalance">0</span></label>
+                </div>
+                <div class="form-group">
+                    <label>Enter Amount</label>
+                    <input type="number" id="withdrawAmount" min="100" required placeholder="Minimum ₹100">
+                </div>
+                <div class="form-group">
+                    <label>Bank Account / UPI</label>
+                    <input type="text" id="withdrawAccount" required placeholder="Enter account details">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Request Withdrawal</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>

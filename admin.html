@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - ReferEarn</title>
+    <link rel="stylesheet" href="./css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body class="admin-page">
+    <!-- Admin Login -->
+    <div id="adminLogin" class="admin-login">
+        <div class="admin-login-box">
+            <h2><i class="fas fa-shield-alt"></i> Admin Login</h2>
+            <form onsubmit="adminLogin(event)">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="adminUsername" required placeholder="admin">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="adminPassword" required placeholder="admin123">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Login</button>
+                <p class="hint">Default: admin / admin123</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="adminDashboard" class="admin-dashboard" style="display: none;">
+        <!-- Top Navbar -->
+        <nav class="dashboard-navbar">
+            <div class="container">
+                <div class="logo">
+                    <i class="fas fa-shield-alt"></i> Admin Panel
+                </div>
+                <button class="btn btn-sm" onclick="adminLogout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </nav>
+
+        <div class="dashboard-container">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <ul class="sidebar-menu">
+                    <li class="active" onclick="showAdminSection('stats')">
+                        <i class="fas fa-chart-line"></i> Statistics
+                    </li>
+                    <li onclick="showAdminSection('profit')">
+                        <i class="fas fa-dollar-sign"></i> Profit Analysis
+                    </li>
+                    <li onclick="showAdminSection('users')">
+                        <i class="fas fa-users"></i> Users
+                    </li>
+                    <li onclick="showAdminSection('transactionsAdmin')">
+                        <i class="fas fa-exchange-alt"></i> Transactions
+                    </li>
+                    <li onclick="showAdminSection('referralsAdmin')">
+                        <i class="fas fa-share-alt"></i> Referrals
+                    </li>
+                    <li onclick="showAdminSection('settings')">
+                        <i class="fas fa-cog"></i> Settings
+                    </li>
+                </ul>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- Statistics -->
+                <!-- Statistics -->
+                <section id="stats" class="content-section active">
+                    <h1>Dashboard Statistics</h1>
+
+                    <!-- Admin Wallet Highlight -->
+                    <div class="admin-wallet-highlight">
+                        <div class="wallet-big-card">
+                            <div class="wallet-icon">
+                                <i class="fas fa-wallet"></i>
+                            </div>
+                            <div class="wallet-info">
+                                <p>Your Withdrawable Balance</p>
+                                <h1>₹<span id="adminWalletBalance">0</span></h1>
+                                <div class="wallet-actions-admin">
+                                    <button class="btn btn-success" onclick="showAdminWithdrawModal()">
+                                        <i class="fas fa-money-bill-wave"></i> Withdraw Earnings
+                                    </button>
+                                    <button class="btn btn-secondary" onclick="showAdminWithdrawHistory()">
+                                        <i class="fas fa-history"></i> Withdrawal History
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon bg-primary">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-details">
+                                <h3 id="adminTotalUsers">0</h3>
+                                <p>Total Users</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon bg-success">
+                                <i class="fas fa-rupee-sign"></i>
+                            </div>
+                            <div class="stat-details">
+                                <h3>₹<span id="adminTotalWallet">0</span></h3>
+                                <p>Total User Wallet</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon bg-warning">
+                                <i class="fas fa-share-alt"></i>
+                            </div>
+                            <div class="stat-details">
+                                <h3 id="adminTotalReferrals">0</h3>
+                                <p>Total Referrals</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon bg-info">
+                                <i class="fas fa-exchange-alt"></i>
+                            </div>
+                            <div class="stat-details">
+                                <h3 id="adminTotalTransactions">0</h3>
+                                <p>Total Transactions</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Profit Overview Cards -->
+                    <div class="profit-overview">
+                        <h2>💰 Profit Overview</h2>
+                        <div class="stats-grid">
+                            <div class="stat-card profit-card">
+                                <div class="stat-icon" style="background: #10b981;">
+                                    <i class="fas fa-hand-holding-usd"></i>
+                                </div>
+                                <div class="stat-details">
+                                    <h3>₹<span id="totalRevenue">0</span></h3>
+                                    <p>Total Revenue (Fees Collected)</p>
+                                </div>
+                            </div>
+                            <div class="stat-card profit-card">
+                                <div class="stat-icon" style="background: #ef4444;">
+                                    <i class="fas fa-money-bill-wave"></i>
+                                </div>
+                                <div class="stat-details">
+                                    <h3>₹<span id="totalExpenses">0</span></h3>
+                                    <p>Total Bonuses Given</p>
+                                </div>
+                            </div>
+                            <div class="stat-card profit-card">
+                                <div class="stat-icon" style="background: #8b5cf6;">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <div class="stat-details">
+                                    <h3 class="profit-amount">₹<span id="netProfit">0</span></h3>
+                                    <p>Net Profit (Always Positive)</p>
+                                </div>
+                            </div>
+                            <div class="stat-card profit-card">
+                                <div class="stat-icon" style="background: #f59e0b;">
+                                    <i class="fas fa-hand-holding-usd"></i>
+                                </div>
+                                <div class="stat-details">
+                                    <h3>₹<span id="totalAdminWithdrawn">0</span></h3>
+                                    <p>Total Withdrawn by Admin</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="admin-section">
+                        <h2>Recent Users</h2>
+                        <div id="recentUsers"></div>
+                    </div>
+                </section>
+
+                <!-- Profit Analysis Section -->
+                <section id="profit" class="content-section">
+                    <h1>💰 Profit Analysis</h1>
+
+                    <!-- Summary Cards -->
+                    <div class="profit-summary">
+                        <div class="profit-detail-card">
+                            <h3>Revenue Breakdown</h3>
+                            <div class="breakdown-item">
+                                <span>Platform Fee (Add Money)</span>
+                                <span class="amount-green">₹<span id="platformFeeRevenue">0</span></span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span>Withdrawal Processing Fee</span>
+                                <span class="amount-green">₹<span id="withdrawalFeeRevenue">0</span></span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span>Total Money Added by Users</span>
+                                <span class="amount-blue">₹<span id="totalMoneyAdded">0</span></span>
+                            </div>
+                            <div class="breakdown-item total">
+                                <strong>Total Revenue</strong>
+                                <strong class="amount-green">₹<span id="totalRevenueDetail">0</span></strong>
+                            </div>
+                        </div>
+
+                        <div class="profit-detail-card">
+                            <h3>Expense Breakdown</h3>
+                            <div class="breakdown-item">
+                                <span>Welcome Bonuses Paid</span>
+                                <span class="amount-red">₹<span id="welcomeBonusPaid">0</span></span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span>Referral Bonuses Paid</span>
+                                <span class="amount-red">₹<span id="referralBonusPaid">0</span></span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span>Total Withdrawals Processed</span>
+                                <span class="amount-blue">₹<span id="totalWithdrawals">0</span></span>
+                            </div>
+                            <div class="breakdown-item total">
+                                <strong>Total Expenses</strong>
+                                <strong class="amount-red">₹<span id="totalExpensesDetail">0</span></strong>
+                            </div>
+                        </div>
+
+                        <div class="profit-detail-card highlight-card">
+                            <h3>Net Profit Summary</h3>
+                            <div class="breakdown-item">
+                                <span>Total Revenue</span>
+                                <span class="amount-green">₹<span id="finalRevenue">0</span></span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span>Total Expenses</span>
+                                <span class="amount-red">₹<span id="finalExpenses">0</span></span>
+                            </div>
+                            <div class="breakdown-item total-profit">
+                                <strong>NET PROFIT</strong>
+                                <strong class="amount-profit">₹<span id="finalNetProfit">0</span></strong>
+                            </div>
+                            <div class="breakdown-item">
+                                <span>Profit Margin</span>
+                                <span class="amount-blue"><span id="finalProfitMargin">0</span>%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Detailed Statistics -->
+                    <div class="admin-section">
+                        <h2>Transaction Statistics</h2>
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-icon bg-success">
+                                    <i class="fas fa-arrow-down"></i>
+                                </div>
+                                <div class="stat-details">
+                                    <h3 id="totalAddMoneyCount">0</h3>
+                                    <p>Total Add Money Transactions</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon bg-warning">
+                                    <i class="fas fa-arrow-up"></i>
+                                </div>
+                                <div class="stat-details">
+                                    <h3 id="totalWithdrawalCount">0</h3>
+                                    <p>Total Withdrawals</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon bg-info">
+                                    <i class="fas fa-gift"></i>
+                                </div>
+                                <div class="stat-details">
+                                    <h3 id="totalBonusCount">0</h3>
+                                    <p>Total Bonuses Given</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon bg-primary">
+                                    <i class="fas fa-percent"></i>
+                                </div>
+                                <div class="stat-details">
+                                    <h3>₹<span id="avgTransactionValue">0</span></h3>
+                                    <p>Avg Transaction Value</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Money Flow Chart -->
+                    <div class="admin-section">
+                        <h2>Money Flow Analysis</h2>
+                        <div class="money-flow">
+                            <div class="flow-item flow-in">
+                                <i class="fas fa-arrow-circle-down"></i>
+                                <h4>Money In</h4>
+                                <p class="flow-amount">₹<span id="totalMoneyIn">0</span></p>
+                                <small>From user deposits</small>
+                            </div>
+                            <div class="flow-arrow">
+                                <i class="fas fa-arrow-right"></i>
+                            </div>
+                            <div class="flow-item flow-platform">
+                                <i class="fas fa-building"></i>
+                                <h4>Platform Reserve</h4>
+                                <p class="flow-amount">₹<span id="platformReserve">0</span></p>
+                                <small>Current user wallets</small>
+                            </div>
+                            <div class="flow-arrow">
+                                <i class="fas fa-arrow-right"></i>
+                            </div>
+                            <div class="flow-item flow-out">
+                                <i class="fas fa-arrow-circle-up"></i>
+                                <h4>Money Out</h4>
+                                <p class="flow-amount">₹<span id="totalMoneyOut">0</span></p>
+                                <small>Withdrawals + Bonuses</small>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Users Management -->
+                <section id="users" class="content-section">
+                    <h1>User Management</h1>
+                    <div class="search-bar">
+                        <input type="text" id="userSearch" placeholder="Search users..." onkeyup="searchUsers()">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="table-container">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Wallet</th>
+                                    <th>Referrals</th>
+                                    <th>Joined</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTable">
+                                <!-- Dynamic content -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Transactions -->
+                <section id="transactionsAdmin" class="content-section">
+                    <h1>All Transactions</h1>
+                    <div class="table-container">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>User</th>
+                                    <th>Type</th>
+                                    <th>Amount</th>
+                                    <th>Admin Fee</th>
+                                    <th>Description</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transactionsTable">
+                                <!-- Dynamic content -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Referrals -->
+                <section id="referralsAdmin" class="content-section">
+                    <h1>All Referrals</h1>
+                    <div class="table-container">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Referrer</th>
+                                    <th>Referred User</th>
+                                    <th>Bonus</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="referralsTable">
+                                <!-- Dynamic content -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Settings -->
+                <section id="settings" class="content-section">
+                    <h1>System Settings</h1>
+
+                    <div class="settings-card">
+                        <h3>💰 Revenue Settings</h3>
+                        <form onsubmit="saveSettings(event)">
+                            <div class="form-group">
+                                <label>Platform Fee on Add Money (%)</label>
+                                <input type="number" id="platformFeePercent" value="2" min="0" max="100" step="0.1">
+                                <small>Fee charged when users add money to wallet</small>
+                            </div>
+                            <div class="form-group">
+                                <label>Withdrawal Processing Fee (₹)</label>
+                                <input type="number" id="withdrawalFee" value="10" min="0">
+                                <small>Flat fee charged per withdrawal</small>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3>🎁 Bonus Settings</h3>
+                        <form onsubmit="saveSettings(event)">
+                            <div class="form-group">
+                                <label>Referral Bonus Amount (₹)</label>
+                                <input type="number" id="referralBonus" value="50">
+                            </div>
+                            <div class="form-group">
+                                <label>Welcome Bonus (₹)</label>
+                                <input type="number" id="welcomeBonus" value="50">
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3>⚙️ Transaction Settings</h3>
+                        <form onsubmit="saveSettings(event)">
+                            <div class="form-group">
+                                <label>Minimum Withdrawal Amount (₹)</label>
+                                <input type="number" id="minWithdrawal" value="100">
+                            </div>
+                            <div class="form-group">
+                                <label>Minimum Add Money Amount (₹)</label>
+                                <input type="number" id="minAddMoney" value="1">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Save All Settings</button>
+                        </form>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3>🗄️ Database Management</h3>
+                        <button class="btn btn-warning" onclick="exportData()">
+                            <i class="fas fa-download"></i> Export All Data
+                        </button>
+                        <button class="btn btn-danger" onclick="clearAllData()">
+                            <i class="fas fa-trash"></i> Clear All Data
+                        </button>
+                    </div>
+                </section>
+            </main>
+        </div>
+        <!-- Admin Withdrawal Modal -->
+        <div id="adminWithdrawModal" class="modal">
+            <div class="modal-content modal-small">
+                <span class="close" onclick="closeAdminWithdrawModal()">&times;</span>
+                <h2>💰 Withdraw Your Earnings</h2>
+                <div class="admin-balance-display">
+                    <p>Available Balance</p>
+                    <h1>₹<span id="adminWithdrawBalance">0</span></h1>
+                </div>
+                <form onsubmit="adminWithdrawMoney(event)">
+                    <div class="form-group">
+                        <label>Withdrawal Amount</label>
+                        <input type="number" id="adminWithdrawAmount" min="100" required placeholder="Enter amount">
+                    </div>
+                    <div class="form-group">
+                        <label>Bank Account / UPI ID</label>
+                        <input type="text" id="adminBankAccount" required placeholder="Enter bank/UPI details">
+                    </div>
+                    <div class="form-group">
+                        <label>Notes (Optional)</label>
+                        <textarea id="adminWithdrawNotes" placeholder="Add any notes..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-success btn-block">
+                        <i class="fas fa-check-circle"></i> Confirm Withdrawal
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Admin Withdrawal History Modal -->
+        <div id="adminWithdrawHistoryModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeAdminWithdrawHistoryModal()">&times;</span>
+                <h2>📜 Admin Withdrawal History</h2>
+                <div id="adminWithdrawHistoryList"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="js/admin.js"></script>
+</body>
+
+</html>
