@@ -162,8 +162,8 @@ Admin Panel
 text
 
 URL: admin.html
-Username: admin
-Password: admin123
+Username: admin***
+Password: admin***123
 Test User (Create Your Own)
 text
 
@@ -463,10 +463,10 @@ Educational - Teach web development
 Bash
 
 # Clone repository
-git clone https://github.com/yourusername/referearn.git
+git clone https://github.com/zahur13/ReferEarn.git
 
 # Navigate to directory
-cd referearn
+cd ReferEarn
 
 # Open in browser (Mac)
 open index.html
@@ -480,33 +480,26 @@ start index.html
 # OR use VS Code Live Server
 code .
 # Then right-click index.html → "Open with Live Server"
-🌟 Features Highlight
-Feature	User	Admin
-Dashboard	✅	✅
-Wallet	✅	✅ (Profit Wallet)
-Transactions	✅ View	✅ Manage All
-Referrals	✅ Earn	✅ Track All
-Withdrawals	✅ To Bank	✅ Profit Withdrawal
-Analytics	❌	✅ Full Analytics
-Settings	❌	✅ Platform Config
-User Management	❌	✅
+
+
 🔗 Useful Links
 Live Demo (Add your deployment URL)
-GitHub Repository (Add your repo URL)
-Documentation (Link to detailed docs)
-Video Tutorial (If available)
+GitHub Repository (https://github.com/Zahur13/ReferEarn)
+Documentation (https://github.com/Zahur13/ReferEarn/blob/main/readme.md)
 📧 Contact
-Project Maintainer: Your Name
+Project Maintainer: Zahur Shaikh
 
-Email: your.email@example.com
-GitHub: @yourusername
-LinkedIn: Your Profile
+Email: zbshaikh1326@gmail.com
+GitHub: @zahur13
+LinkedIn: Zahur Shaikh
+
+
 ⭐ Show Your Support
 Give a ⭐️ if this project helped you learn!
 
 Built with ❤️ for learning and demonstration purposes.
 
-Last Updated: January 2024
+Last Updated: November 2025
 
 text
 
